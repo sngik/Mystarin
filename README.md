@@ -19,16 +19,22 @@
 - `다시 시작` 클릭 시:
   - 질문 입력 초기화
   - 결과 영역 초기 안내 상태로 복원
+- 매수·매도 사이드카 알림 안내 페이지(`sidecar.html`)
+  - 증권사 앱의 시장조치/긴급시황 알림 설정 방법
+  - 한국거래소·KIND 공식 확인 링크
+  - 브라우저 탭을 연 상태에서 코스피200 선물 등 변동률이 기준에 가까워지면 알림
 
 ## 3) 폴더 구조
 
 ```text
 Mystarin/
 ├─ index.html
+├─ sidecar.html
 ├─ css/
 │  └─ style.css
 ├─ js/
-│  └─ app.js
+│  ├─ app.js
+│  └─ sidecar.js
 ├─ data/
 │  └─ tarot.js
 ├─ assets/

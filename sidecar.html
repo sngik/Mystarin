@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mystarin | 매수·매도 사이드카 알림</title>
+    <meta
+      name="description"
+      content="코스피·코스닥 매수·매도 사이드카 발동 시 알림을 받는 방법과 브라우저 보조 모니터를 제공합니다."
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="brand-wrap">
+        <div>
+          <h1 class="brand-title">Mystarin</h1>
+          <p class="brand-subtitle">Mystery Arin</p>
+        </div>
+        <nav class="site-nav" aria-label="주요 메뉴">
+          <a href="index.html">홈</a>
+          <a href="sidecar.html" class="is-current">사이드카 알림</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="site-main">
+      <section class="feature-section sidecar-hero" aria-label="사이드카 알림 소개">
+        <p class="hero-label">시장 조치 알림</p>
+        <h2 class="hero-title">매수·매도 사이드카가 나오면 어떻게 알 수 있나요?</h2>
+        <p class="hero-description">
+          있습니다. 가장 확실한 방법은 증권사 앱의 <strong>시장조치·긴급시황</strong> 푸시입니다.
+          사이드카는 프로그램 매매 호가만 5분간 멈추므로, 내 주문이 계속 체결된다고 해서 발동 여부를 알 수 없습니다.
+        </p>
+      </section>
+
+      <section class="feature-section" aria-label="실시간 모니터">
+        <div class="feature-header">
+          <h2 class="section-title">브라우저 보조 모니터</h2>
+          <p class="feature-desc">
+            이 탭을 열어 두면 선물·지수 변동률이 사이드카 기준에 가까워질 때 브라우저 알림을 보냅니다.
+            시세는 지연될 수 있어 공식 알람을 대신하지는 않습니다.
+          </p>
+        </div>
+
+        <div class="sidecar-toolbar">
+          <button id="enableNotifyButton" type="button">브라우저 알림 켜기</button>
+          <button id="testNotifyButton" type="button">시험 알림</button>
+          <label class="sidecar-check">
+            <input id="soundToggle" type="checkbox" />
+            소리 알림
+          </label>
+          <p id="notifyStatus" class="sidecar-status-text">알림이 꺼져 있습니다.</p>
+        </div>
+
+        <p id="monitorMeta" class="sidecar-meta">시세를 불러오는 중입니다.</p>
+        <div id="marketGrid" class="sidecar-market-grid" aria-live="polite"></div>
+        <div class="sidecar-log-wrap">
+          <h3 class="result-title">이번 세션 알림</h3>
+          <ol id="alertLog" class="sidecar-log">
+            <li class="result-empty">아직 알림이 없습니다.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="feature-section" aria-label="증권사 알림 설정">
+        <div class="feature-header">
+          <h2 class="section-title">가장 확실한 방법: 증권사 앱 알림</h2>
+          <p class="feature-desc">
+            사이드카가 발동되면 증권사 MTS·HTS에
+            “유가증권시장 매도 사이드카 발동(프로그램 매도호가 5분간 효력 정지)”처럼 공지가 뜹니다.
+            메뉴 이름은 앱 버전마다 조금 다를 수 있습니다.
+          </p>
+        </div>
+        <div class="sidecar-guide-grid">
+          <article class="sidecar-guide-card">
+            <h3>공통</h3>
+            <p>MTS 설정에서 <strong>시장조치, 긴급시황, 시황, 투자정보</strong> 알림을 켭니다. 스마트폰 시스템 알림도 허용해야 합니다.</p>
+          </article>
+          <article class="sidecar-guide-card">
+            <h3>키움 영웅문S</h3>
+            <p>전체메뉴 → 설정 → 알림 설정 → 시황/뉴스 또는 시장조치 항목을 켭니다.</p>
+          </article>
+          <article class="sidecar-guide-card">
+            <h3>한국투자증권</h3>
+            <p>메뉴 → 설정 → 알림 → 시황·뉴스 알림을 켭니다.</p>
+          </article>
+          <article class="sidecar-guide-card">
+            <h3>삼성증권 mPOP</h3>
+            <p>전체메뉴 → 설정 → 알림설정 → 시장정보/시황 알림을 켭니다.</p>
+          </article>
+          <article class="sidecar-guide-card">
+            <h3>NH나무</h3>
+            <p>전체 → 설정 → 알림설정 → 시황 알림을 켭니다.</p>
+          </article>
+          <article class="sidecar-guide-card">
+            <h3>미래에셋</h3>
+            <p>더보기 → 설정 → 알림 → 시황/리서치 알림을 켭니다.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="feature-section" aria-label="공식 확인 창구">
+        <div class="feature-header">
+          <h2 class="section-title">공식 확인 창구</h2>
+          <p class="feature-desc">발동 시각과 매수/매도 구분은 한국거래소 공지가 기준입니다.</p>
+        </div>
+        <div class="sidecar-link-row">
+          <a class="sidecar-link" href="https://data.krx.co.kr/" target="_blank" rel="noopener noreferrer">KRX 정보데이터시스템</a>
+          <a class="sidecar-link" href="https://kind.krx.co.kr/" target="_blank" rel="noopener noreferrer">KIND 공시</a>
+          <a
+            class="sidecar-link"
+            href="https://search.naver.com/search.naver?where=news&amp;query=%EC%82%AC%EC%9D%B4%EB%93%9C%EC%B9%B4%20%EB%B0%9C%EB%8F%99"
+            target="_blank"
+            rel="noopener noreferrer"
+            >네이버 뉴스 검색</a
+          >
+        </div>
+      </section>
+
+      <section class="feature-section" aria-label="발동 조건">
+        <div class="feature-header">
+          <h2 class="section-title">발동 조건</h2>
+          <p class="feature-desc">정규장 09:05~14:50, 시장별 하루 1회, 지속 시간 5분입니다. 최신 규정은 한국거래소를 확인하세요.</p>
+        </div>
+        <div class="sidecar-table-wrap">
+          <table class="sidecar-table">
+            <thead>
+              <tr>
+                <th>시장</th>
+                <th>조건</th>
+                <th>방향</th>
+                <th>효과</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>코스피</td>
+                <td>코스피200 선물이 전일 종가 대비 ±5% 상태가 1분 지속</td>
+                <td>급락=매도, 급등=매수</td>
+                <td>해당 방향 프로그램 호가 5분 정지</td>
+              </tr>
+              <tr>
+                <td>코스닥</td>
+                <td>코스닥150 선물 ±6%와 코스닥150 현물 ±3%가 같은 방향으로 1분 동시 지속</td>
+                <td>급락=매도, 급등=매수</td>
+                <td>해당 방향 프로그램 호가 5분 정지</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="feature-section" aria-label="자주 묻는 질문">
+        <div class="feature-header">
+          <h2 class="section-title">같이 알아두면 좋은 점</h2>
+        </div>
+        <div class="sidecar-faq">
+          <article>
+            <h3>사이드카 중에 내 주식은 팔 수 있나요?</h3>
+            <p>가능합니다. 멈추는 것은 프로그램 매매 호가입니다. HTS/MTS에서 직접 넣는 일반 주문은 그대로 체결됩니다.</p>
+          </article>
+          <article>
+            <h3>종목 호가창이 멈춘 것과는 다른가요?</h3>
+            <p>
+              개별 종목이 약 2분간 단일가로 바뀌면 변동성완화장치(VI)입니다. 사이드카는 시장 전체의 프로그램 매매 통제입니다.
+              내 종목이 거래된다고 해서 사이드카가 아닌 것은 아닙니다.
+            </p>
+          </article>
+          <article>
+            <h3>이 페이지를 닫아도 알림이 오나요?</h3>
+            <p>
+              브라우저 알림은 이 탭을 연 상태에서만 감시합니다. 장중에 자리를 비울 때는 증권사 앱 푸시를 켜 두는 것이 안전합니다.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>시세와 알림은 참고용이며, 시장 조치의 공식 기준은 한국거래소입니다.</p>
+    </footer>
+
+    <script src="js/sidecar.js"></script>
+  </body>
+</html>
