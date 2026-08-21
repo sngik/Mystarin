@@ -37,10 +37,37 @@ body {
 }
 
 .brand-wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem 1.2rem;
+  flex-wrap: wrap;
   border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--panel);
   padding: 1.2rem;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.site-nav a {
+  text-decoration: none;
+  color: var(--text-main);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 0.42rem 0.8rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  background: var(--panel-soft);
+}
+
+.site-nav a.is-current {
+  border-color: var(--accent);
+  background: #ece7dc;
 }
 
 .brand-title {
@@ -467,9 +494,203 @@ body {
   font-size: 0.84rem;
 }
 
+.sidecar-hero .hero-title {
+  max-width: 22ch;
+}
+
+.sidecar-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+  margin-top: 0.85rem;
+}
+
+.sidecar-toolbar button,
+.sidecar-link {
+  min-height: 42px;
+  border-radius: 9px;
+  padding: 0.55rem 0.9rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#enableNotifyButton,
+.sidecar-link {
+  border: 1px solid #8f856f;
+  background: #8f856f;
+  color: #fffdf9;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+#testNotifyButton {
+  border: 1px solid var(--line-strong);
+  background: #f3f0e9;
+  color: #37342f;
+}
+
+.sidecar-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--text-sub);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.sidecar-status-text,
+.sidecar-meta,
+.sidecar-card-meta,
+.sidecar-card-note {
+  margin: 0.45rem 0 0;
+  color: var(--text-sub);
+  font-size: 0.84rem;
+}
+
+.sidecar-market-grid,
+.sidecar-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.82rem;
+  margin-top: 0.9rem;
+}
+
+.sidecar-market-card,
+.sidecar-guide-card,
+.sidecar-faq article,
+.sidecar-log-wrap {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fcfbf8;
+  padding: 0.95rem;
+}
+
+.sidecar-market-card h3,
+.sidecar-guide-card h3,
+.sidecar-faq h3 {
+  margin: 0.28rem 0 0;
+  font-size: 1.02rem;
+}
+
+.sidecar-price {
+  margin: 0.7rem 0 0;
+  font-size: 1.55rem;
+  font-weight: 700;
+}
+
+.sidecar-change {
+  margin: 0.2rem 0 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.sidecar-side {
+  margin: 0.35rem 0 0;
+  font-size: 0.86rem;
+}
+
+.sidecar-bar {
+  margin-top: 0.75rem;
+  height: 8px;
+  border-radius: 999px;
+  background: #ece7dc;
+  overflow: hidden;
+}
+
+.sidecar-bar span {
+  display: block;
+  height: 100%;
+  background: #8b806e;
+}
+
+.sidecar-market-card.is-watch {
+  border-color: #d7b56a;
+}
+
+.sidecar-market-card.is-watch .sidecar-bar span {
+  background: #c79a38;
+}
+
+.sidecar-market-card.is-warning,
+.sidecar-market-card.is-sidecar {
+  border-color: #c9897d;
+  background: #fbf6f3;
+}
+
+.sidecar-market-card.is-warning .sidecar-bar span,
+.sidecar-market-card.is-sidecar .sidecar-bar span {
+  background: #b55c4c;
+}
+
+.sidecar-guide-card p,
+.sidecar-faq p {
+  margin: 0.45rem 0 0;
+  color: #5e5a53;
+  font-size: 0.9rem;
+}
+
+.sidecar-link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+}
+
+.sidecar-table-wrap {
+  overflow-x: auto;
+  margin-top: 0.85rem;
+}
+
+.sidecar-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.sidecar-table th,
+.sidecar-table td {
+  border: 1px solid var(--line);
+  text-align: left;
+  padding: 0.7rem 0.75rem;
+  vertical-align: top;
+}
+
+.sidecar-table th {
+  background: #f3efe6;
+}
+
+.sidecar-faq {
+  display: grid;
+  gap: 0.72rem;
+  margin-top: 0.85rem;
+}
+
+.sidecar-log-wrap {
+  margin-top: 0.9rem;
+}
+
+.sidecar-log {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: #4d4a44;
+}
+
+.sidecar-home-link {
+  margin: 0.7rem 0 0;
+}
+
+.sidecar-home-link a {
+  color: #6f675c;
+}
+
 @media (max-width: 980px) {
   .hero-card,
-  .dashboard-row-two {
+  .dashboard-row-two,
+  .sidecar-market-grid,
+  .sidecar-guide-grid {
     grid-template-columns: 1fr;
   }
 
@@ -526,7 +747,9 @@ body {
   }
 
   #drawButton,
-  #resetButton {
+  #resetButton,
+  #enableNotifyButton,
+  #testNotifyButton {
     width: 100%;
   }
 }
