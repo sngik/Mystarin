@@ -37,10 +37,37 @@ body {
 }
 
 .brand-wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem 1.2rem;
+  flex-wrap: wrap;
   border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--panel);
   padding: 1.2rem;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.site-nav a {
+  text-decoration: none;
+  color: var(--text-main);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 0.42rem 0.8rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  background: var(--panel-soft);
+}
+
+.site-nav a.is-current {
+  border-color: var(--accent);
+  background: #ece7dc;
 }
 
 .brand-title {
@@ -291,7 +318,9 @@ body {
 }
 
 #drawModeOne:checked + .draw-mode-option,
-#drawModeThree:checked + .draw-mode-option {
+#drawModeThree:checked + .draw-mode-option,
+#sideLong:checked + .draw-mode-option,
+#sideShort:checked + .draw-mode-option {
   border-color: var(--accent);
   background: #e8e2d6;
   color: var(--text-main);
@@ -328,7 +357,9 @@ body {
 }
 
 #drawButton,
-#resetButton {
+#resetButton,
+#calcButton,
+#resetCalcButton {
   min-height: 44px;
   border-radius: 9px;
   padding: 0.64rem 1rem;
@@ -337,13 +368,15 @@ body {
   cursor: pointer;
 }
 
-#drawButton {
+#drawButton,
+#calcButton {
   border: 1px solid #8f856f;
   background: #8f856f;
   color: #fffdf9;
 }
 
-#resetButton {
+#resetButton,
+#resetCalcButton {
   border: 1px solid var(--line-strong);
   background: #f3f0e9;
   color: #37342f;
@@ -459,6 +492,188 @@ body {
   font-size: 0.75rem;
 }
 
+.futures-hero .hero-title {
+  max-width: 18ch;
+}
+
+.futures-highlight-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.82rem;
+  margin-top: 0.9rem;
+}
+
+.futures-highlight-card,
+.futures-faq article {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fcfbf8;
+  padding: 0.95rem;
+}
+
+.futures-card-label {
+  margin: 0;
+  color: #95a2bb;
+  font-size: 0.78rem;
+}
+
+.futures-highlight-card h3 {
+  margin: 0.28rem 0 0;
+  font-size: 1.02rem;
+}
+
+.futures-point-value {
+  margin: 0.7rem 0 0;
+  font-size: 1.55rem;
+  font-weight: 700;
+}
+
+.futures-card-meta,
+.futures-card-note,
+.futures-card-summary,
+.futures-field-hint,
+.futures-result-note,
+.futures-result-formula {
+  margin: 0.35rem 0 0;
+  color: var(--text-sub);
+  font-size: 0.84rem;
+}
+
+.futures-card-summary {
+  margin-top: 0.55rem;
+  color: #5e5a53;
+  font-size: 0.9rem;
+}
+
+.futures-select-button {
+  margin-top: 0.85rem;
+  width: 100%;
+  min-height: 40px;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  background: #f3f0e9;
+  color: #37342f;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.futures-select,
+.futures-field-grid input {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--text-main);
+  padding: 0.7rem 0.82rem;
+  font-size: 0.94rem;
+}
+
+.futures-select:focus,
+.futures-field-grid input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(139, 128, 110, 0.14);
+}
+
+.futures-field-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0.85rem 0 0.9rem;
+}
+
+.futures-result-card .futures-pnl {
+  margin: 0.35rem 0 0;
+  font-size: 1.7rem;
+  font-weight: 700;
+}
+
+.futures-pnl.is-plus {
+  color: #b55c4c;
+}
+
+.futures-pnl.is-minus {
+  color: #3d6a9a;
+}
+
+.futures-result-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin-top: 0.9rem;
+}
+
+.futures-table-wrap {
+  overflow-x: auto;
+  margin-top: 0.85rem;
+}
+
+.futures-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.futures-table th,
+.futures-table td {
+  border: 1px solid var(--line);
+  text-align: left;
+  padding: 0.7rem 0.75rem;
+  vertical-align: top;
+}
+
+.futures-table th {
+  background: #f3efe6;
+}
+
+.futures-faq {
+  display: grid;
+  gap: 0.72rem;
+  margin-top: 0.85rem;
+}
+
+.futures-faq h3 {
+  margin: 0;
+  font-size: 1.02rem;
+}
+
+.futures-faq p {
+  margin: 0.45rem 0 0;
+  color: #5e5a53;
+  font-size: 0.9rem;
+}
+
+.futures-link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+}
+
+.futures-link {
+  min-height: 42px;
+  border-radius: 9px;
+  padding: 0.55rem 0.9rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+  border: 1px solid #8f856f;
+  background: #8f856f;
+  color: #fffdf9;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.futures-home-link {
+  margin: 0.7rem 0 0;
+}
+
+.futures-home-link a {
+  color: #6f675c;
+}
+
 .site-footer {
   padding-top: 0.3rem;
   padding-bottom: 1.6rem;
@@ -469,7 +684,9 @@ body {
 
 @media (max-width: 980px) {
   .hero-card,
-  .dashboard-row-two {
+  .dashboard-row-two,
+  .futures-highlight-grid,
+  .futures-field-grid {
     grid-template-columns: 1fr;
   }
 
@@ -526,7 +743,9 @@ body {
   }
 
   #drawButton,
-  #resetButton {
+  #resetButton,
+  #calcButton,
+  #resetCalcButton {
     width: 100%;
   }
 }

@@ -19,16 +19,21 @@
 - `다시 시작` 클릭 시:
   - 질문 입력 초기화
   - 결과 영역 초기 안내 상태로 복원
+- 선물 1포인트 가격 페이지(`futures-point.html`)
+  - 코스피200·미니·코스닥150 등 거래승수(1포인트)와 1틱 금액
+  - 계약 수·변동 폭 손익 계산
 
 ## 3) 폴더 구조
 
 ```text
 Mystarin/
 ├─ index.html
+├─ futures-point.html
 ├─ css/
 │  └─ style.css
 ├─ js/
-│  └─ app.js
+│  ├─ app.js
+│  └─ futures-point.js
 ├─ data/
 │  └─ tarot.js
 ├─ assets/
